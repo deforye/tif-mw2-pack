@@ -1,0 +1,10 @@
+{
+	"title": "[TIF] MW2 Weapons Pack",
+	"type": "weapon",
+	"tags": [ "fun", "realism" ],
+	"ignore": [
+		"*.psd",
+		"*.vcproj",
+		"*.svn*"
+	]
+}

@@ -1,0 +1,12 @@
+{
+	"title": "TIF - [MW2] Factions Pack",
+	"type": "npc",
+	"tags": [ "fun", "realism" ],
+	"ignore": [
+		"*.psd",
+		"*.vcproj",
+		"*.svn*",
+		"*.bat",
+		"*.txt"
+	]
+}
