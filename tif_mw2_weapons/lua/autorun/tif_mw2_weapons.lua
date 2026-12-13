@@ -1094,18 +1094,24 @@ local function pack()
         def.damage = g.damage
         def.rate = g.rate
         def.reload_time = g.reload_time
-        if g.hold then def.hold = g.hold end
+        if g.hold then
+            local cleanHold = table.Copy(g.hold)
+            cleanHold.gripL = nil
+            cleanHold.gripLVec = nil
+            def.hold = cleanHold
+        end
         def.mw = {
             fire = g.fire,
             tailOut = g.tailOut or "Atmo_AR.Outside",
             tailIn = g.tailIn or "Atmo_AR.Inside",
         }
-		if g.bakedHold then
-    SWEP.TIFBaked = { id = g.class, swep = g.class, hold = g.bakedHold }
-end
+        if g.bakedHold then
+            SWEP.TIFBaked = { id = g.class, swep = g.class, hold = g.bakedHold }
+        end
 
         TIF.Rig.RegisterWeaponDef(SWEP)
     end
+
 end
 
 if TIF and TIF.RegisterContent then
@@ -1138,6 +1144,10 @@ end
 if CLIENT then
     local MODEL_OFFSETS = {
         -- ["models/weapons/mw2_custom/w_p90.mdl"] = { pos = Vector(0, 0, 0), ang = Angle(0, 0, 0) },
+		["models/weapons/mw2_custom/w_acr_sil.mdl"] = { pos = Vector(0.44, 0.71, 0.00), ang = Angle(-1, -2, -5), lhand_p = Vector(-1.51, 1.44, -0.66), lhand_a = Angle(183, 152, -166), rhand_p = Vector(0.00, 0.00, 0.20) },
+		["models/weapons/mw2_custom/w_ak47_sil.mdl"] = { pos = Vector(-0.90, 0.55, 0.31), ang = Angle(-6, -2, 0) },
+		["models/weapons/mw2_custom/w_ak47.mdl"] = { pos = Vector(-0.90, 0.55, 0.31), ang = Angle(-6, -2, 0) },
+		["models/weapons/mw2_custom/w_acr.mdl"] = { pos = Vector(0.44, 0.71, 0.00), ang = Angle(-1, -2, -5), lhand_p = Vector(-1.51, 1.44, -0.66), lhand_a = Angle(183, 152, -166), rhand_p = Vector(0.00, 0.00, 0.20) },
 		["models/weapons/mw2_custom/w_p90_sil.mdl"] = { pos = Vector(1.18, -0.23, 0.27), ang = Angle(1, 0, 10), larm_p = Vector(0.00, 3.06, 0.00), larm_a = Angle(7, -5, 11), lhand_p = Vector(-0.49, 1.36, -1.52), lhand_a = Angle(3, -57, 13) },
 		["models/weapons/mw2_custom/w_f2000.mdl"] = { pos = Vector(-1.22, 1.25, 0.22), ang = Angle(0, 1, -22), larm_p = Vector(0.00, 1.12, 0.00), larm_a = Angle(8, 2, 0) },
 		["models/weapons/mw2_custom/w_f2000_sil.mdl"] = { pos = Vector(-1.22, 1.25, 0.22), ang = Angle(0, 1, -22), larm_p = Vector(0.00, 1.12, 0.00), larm_a = Angle(8, 2, 0) },
@@ -1145,30 +1155,33 @@ if CLIENT then
 		["models/weapons/mw2_custom/w_tar21.mdl"] = { pos = Vector(-1.13, 1.55, 1.33), ang = Angle(0, 0, -18), larm_p = Vector(0.00, 0.75, -0.01), larm_a = Angle(10, 6, 0) },
 		["models/weapons/mw2_custom/w_mp5k.mdl"] = { pos = Vector(-0.51, 0.62, -0.69), ang = Angle(0, 0, -9), larm_a = Angle(7, 0, 0), lhand_a = Angle(0, -2, 6) },
 		["models/weapons/mw2_custom/w_mp5k_sil.mdl"] = { pos = Vector(-0.51, 0.62, -0.69), ang = Angle(0, 0, -9), larm_a = Angle(7, 0, 0), lhand_a = Angle(0, -2, 6) },
-		["models/weapons/mw2_custom/w_usp_sil.mdl"] = { pos = Vector(0.00, 0.65, 0.17), ang = Angle(6, 10, -33) },
-		["models/weapons/mw2_custom/w_usp.mdl"] = { pos = Vector(0.00, 0.65, 0.17), ang = Angle(6, 10, -33) },
-		["models/weapons/mw2_custom/w_deagle.mdl"] = { pos = Vector(-0.71, -0.36, -0.73), ang = Angle(74, -94, 84) },
+		["models/weapons/mw2_custom/w_usp_sil.mdl"] = { pos = Vector(0.52, 0.15, 0.57), ang = Angle(3, 12, -8) },
+		["models/weapons/mw2_custom/w_usp.mdl"] = { pos = Vector(0.52, 0.15, 0.57), ang = Angle(3, 12, -8) },
+		["models/weapons/mw2_custom/w_deagle.mdl"] = { pos = Vector(0.94, -0.05, -0.20), ang = Angle(-1, 17, -10) },
 		["models/weapons/mw2_custom/w_m4a1_sil.mdl"] = { ang = Angle(7, 0, 0), larm_p = Vector(-0.79, -0.05, -0.20), larm_a = Angle(8, 1, -4), lhand_p = Vector(0.00, 0.03, 0.00), lhand_a = Angle(2, -16, -4) },
 		["models/weapons/mw2_custom/w_m4a1.mdl"] = { ang = Angle(7, 0, 0), larm_p = Vector(-0.79, -0.05, -0.20), larm_a = Angle(8, 1, -4), lhand_p = Vector(0.00, 0.03, 0.00), lhand_a = Angle(2, -16, -4) },
 		["models/weapons/mw2_custom/w_m21ebr.mdl"] = { pos = Vector(-1.48, -1.70, 0.00), ang = Angle(0, 0, -8), larm_a = Angle(9, -8, 0) },
-		["models/weapons/mw2_custom/w_m200.mdl"] = { pos = Vector(-0.28, 0.83, -0.28), ang = Angle(-85, 0, 0) },
+		["models/weapons/mw2_custom/w_m200.mdl"] = { pos = Vector(-0.36, -0.47, -0.24), ang = Angle(3, 0, 0) },
 		["models/weapons/mw2_custom/w_m21ebr_sil.mdl"] = { pos = Vector(-1.48, -1.70, 0.00), ang = Angle(0, 0, -8), larm_a = Angle(9, -8, 0) },
 		["models/weapons/mw2_custom/w_wa2000_sil.mdl"] = { pos = Vector(-1.23, 0.81, 1.71), ang = Angle(-2, 3, -24), larm_a = Angle(12, 0, 0), rhand_a = Angle(3, -1, 0), rarm_p = Vector(1.20, 2.08, 0.84), rarm_a = Angle(2, 0, 0) },
 		["models/weapons/mw2_custom/w_wa2000.mdl"] = { pos = Vector(-1.23, 0.81, 1.71), ang = Angle(-2, 3, -24), larm_a = Angle(12, 0, 0), rhand_a = Angle(3, -1, 0), rarm_p = Vector(1.20, 2.08, 0.84), rarm_a = Angle(2, 0, 0) },
 		["models/weapons/mw2_custom/w_famas_sil.mdl"] = { pos = Vector(-1.21, 1.79, -0.60), ang = Angle(0, 0, -19), larm_p = Vector(0.00, 1.48, -0.33), larm_a = Angle(9, -7, 0) },
 		["models/weapons/mw2_custom/w_famas.mdl"] = { pos = Vector(-1.21, 1.79, -0.60), ang = Angle(0, 0, -19), larm_p = Vector(0.00, 1.48, -0.33), larm_a = Angle(9, -7, 0) },
 		["models/weapons/mw2_custom/w_striker.mdl"] = { pos = Vector(0.21, 0.10, -0.33), ang = Angle(84, -7, 172) },
-		["models/weapons/mw2_custom/w_pp2000.mdl"] = { pos = Vector(-1.09, 1.16, 1.33), ang = Angle(0, 2, -35), larm_p = Vector(0.00, 1.72, 0.19), larm_a = Angle(21, -16, -1) },
-		["models/weapons/mw2_custom/w_pp2000_sil.mdl"] = { pos = Vector(-1.09, 1.16, 1.33), ang = Angle(0, 2, -35), larm_p = Vector(0.00, 1.72, 0.19), larm_a = Angle(21, -16, -1) },
+		["models/weapons/mw2_custom/w_pp2000.mdl"] = { pos = Vector(-1.09, 0.28, 1.33), ang = Angle(-7, -15, -2), larm_p = Vector(0.00, 1.72, 0.19), larm_a = Angle(21, -16, -1), lhand_p = Vector(-6.06, -4.07, 0.00), lhand_a = Angle(-4, 0, -22) },
+        ["models/weapons/mw2_custom/w_pp2000_sil.mdl"] = { pos = Vector(-1.09, 0.28, 1.33), ang = Angle(-7, -15, -2), larm_p = Vector(0.00, 1.72, 0.19), larm_a = Angle(21, -16, -1), lhand_p = Vector(-6.06, -4.07, 0.00), lhand_a = Angle(-4, 0, -22) },
 		["models/weapons/mw2_custom/w_m16a4.mdl"] = { pos = Vector(0.00, 0.90, 0.00), ang = Angle(90, 1, -182), larm_a = Angle(-1, 0, 0) },
 		["models/weapons/mw2_custom/w_fal_sil.mdl"] = { pos = Vector(-2.05, 0.63, 1.13), ang = Angle(2, 0, 0), rhand_p = Vector(0.00, 0.21, -0.41), rhand_a = Angle(-9, 11, -4), rarm_a = Angle(-8, -9, 0) },
 		["models/weapons/mw2_custom/w_fal.mdl"] = { pos = Vector(-2.05, 0.63, 1.13), ang = Angle(2, 0, 0), rhand_p = Vector(0.00, 0.21, -0.41), rhand_a = Angle(-9, 11, -4), rarm_a = Angle(-8, -9, 0) },
 		["models/weapons/mw2_custom/w_aug_hbar.mdl"] = { pos = Vector(-2.12, 1.87, -0.59), ang = Angle(0, 0, 0), larm_a = Angle(9, -9, 0) },
-		["models/weapons/mw2_custom/w_m240.mdl"] = { pos = Vector(0.51, -0.81, 0.00), ang = Angle(86, 1, 181), larm_a = Angle(0, -1, 0) },
-		["models/weapons/mw2_custom/w_g18.mdl"] = { pos = Vector(-1.09, -0.95, 0.32), ang = Angle(69, -72, -272) },
-		["models/weapons/mw2_custom/w_spas12.mdl"] = { pos = Vector(0.94, -0.45, 0.09), ang = Angle(85, 3, 184) },
-		["models/weapons/mw2_custom/w_p90_sil.mdl"] = { pos = Vector(1.18, -0.23, 0.27), ang = Angle(1, 0, 10), larm_p = Vector(-2.02, 0.76, -1.40), larm_a = Angle(-2, 12, 11), lhand_p = Vector(-0.49, 1.36, -1.52), lhand_a = Angle(4, -42, 13) },
-		["models/weapons/mw2_custom/w_p90.mdl"] = { pos = Vector(1.18, -0.23, 0.27), ang = Angle(1, 0, 10), larm_p = Vector(0.00, 3.06, 0.00), larm_a = Angle(7, -5, 11), lhand_p = Vector(-0.49, 1.36, -1.52), lhand_a = Angle(3, -57, 13) },
+		["models/weapons/mw2_custom/w_m240.mdl"] = { pos = Vector(-2.33, -0.17, 1.19), ang = Angle(184, 175, 174), larm_a = Angle(0, -1, 0) },
+		["models/weapons/mw2_custom/w_g18.mdl"] = { pos = Vector(1.24, -0.66, -0.12), ang = Angle(-5, 18, -6) },
+		["models/weapons/mw2_custom/w_spas12.mdl"] = { pos = Vector(-1.26, -0.53, 0.99), ang = Angle(4, -3, 0) },
+		["models/weapons/mw2_custom/w_m4a1_sil.mdl"] = { ang = Angle(7, 0, 0), larm_p = Vector(-0.79, -0.05, -0.20), larm_a = Angle(8, 1, -4), lhand_p = Vector(0.00, 0.03, 1.17), lhand_a = Angle(-19, -16, -4) },
+		["models/weapons/mw2_custom/w_m21ebr_sil.mdl"] = { pos = Vector(-1.36, -2.40, 0.90), ang = Angle(1, 0, -8), larm_a = Angle(9, -8, 0), lhand_p = Vector(-0.28, -0.17, 1.09), lhand_a = Angle(-20, -14, -6) },
+		["models/weapons/mw2_custom/w_m4a1.mdl"] = { ang = Angle(7, 0, 0), larm_p = Vector(-0.79, -0.05, -0.20), larm_a = Angle(8, 1, -4), lhand_p = Vector(0.00, 0.03, 1.17), lhand_a = Angle(-19, -16, -4) },
+		["models/weapons/mw2_custom/w_p90_sil.mdl"] = { pos = Vector(1.18, -0.23, 0.27), ang = Angle(2, -6, 69), larm_p = Vector(-2.02, 0.76, -1.40), larm_a = Angle(-2, 12, 11), lhand_p = Vector(-0.49, 1.36, -1.52), lhand_a = Angle(4, -42, 13) },
+		["models/weapons/mw2_custom/w_p90.mdl"] = { pos = Vector(1.18, -0.23, 0.27), ang = Angle(2, -6, 69), larm_p = Vector(-2.02, 0.76, -1.40), larm_a = Angle(-2, 12, 11), lhand_p = Vector(-0.49, 1.36, -1.52), lhand_a = Angle(4, -42, 13) },
     }
 
     local BONE_KEYS = {
@@ -1209,6 +1222,10 @@ if CLIENT then
         end
 
         if cfg then
+            if TIF and TIF.Body and TIF.Body.State and IsValid(owner) then
+                local st = TIF.Body.State(owner)
+                if st then st.ikW = 0 end
+            end
             ent:ManipulateBonePosition(0, cfg.pos or Vector(0, 0, 0))
             ent:ManipulateBoneAngles(0, cfg.ang or Angle(0, 0, 0))
             if IsValid(owner) then
@@ -1221,6 +1238,7 @@ if CLIENT then
                 end
             end
         elseif IsValid(owner) then
+
             for _, bname in pairs(BONE_KEYS) do
                 local bid = owner:LookupBone(bname)
                 if bid then
@@ -1291,11 +1309,19 @@ if CLIENT then
 
     hook.Add("Think", "TIF_MW2_ApplyOffsetsPerFrame", function()
         for _, ent in ipairs(ents.FindByClass("class C_BaseFlex")) do
-            if IsValid(ent) and IsValid(ent._mw2Owner) and not ent._mw2TunerActive then
-                applyOffsets(ent, ent._mw2Owner)
+            if IsValid(ent) and IsValid(ent._mw2Owner) then
+                if TIF and TIF.Body and TIF.Body.State then
+                    local st = TIF.Body.State(ent._mw2Owner)
+                    if st then st.ikW = 0 end
+                end
+
+                if not ent._mw2TunerActive then
+                    applyOffsets(ent, ent._mw2Owner)
+                end
             end
         end
     end)
+
 
 
             concommand.Add("mw2_tune", function()
@@ -1349,6 +1375,10 @@ if CLIENT then
 
         local function update()
             if not IsValid(targetEnt) then return end
+            if TIF and TIF.Body and TIF.Body.State and IsValid(targetOwner) then
+                local st = TIF.Body.State(targetOwner)
+                if st then st.ikW = 0 end
+            end
             targetEnt:ManipulateBonePosition(0, state.gun_p)
             targetEnt:ManipulateBoneAngles(0, state.gun_a)
             if IsValid(targetOwner) then
@@ -1361,6 +1391,7 @@ if CLIENT then
                 end
             end
         end
+
 
         local function getGizmoTransform()
             if not IsValid(targetEnt) then return Vector(), Angle() end
@@ -1483,7 +1514,12 @@ if CLIENT then
 
         hook.Add("HUDPaint", "MW2_SFM_GizmoHUD", function()
             if not IsValid(frame) or not IsValid(targetEnt) then return end
+            if TIF and TIF.Body and TIF.Body.State and IsValid(targetOwner) then
+                local st = TIF.Body.State(targetOwner)
+                if st then st.ikW = 0 end
+            end
             local origin, ang = getGizmoTransform()
+
             local dirs = { ang:Forward(), ang:Right(), ang:Up() }
             local mx, my = gui.MousePos()
 
